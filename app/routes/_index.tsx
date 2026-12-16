@@ -84,8 +84,7 @@ export default function Home() {
             >
               an observer
             </Anchor>
-            . You won’t find me on social media, so you can write me the
-            old-fashioned way at{' '}
+            . You can write me the old-fashioned way at{' '}
             <Anchor href="mailto:eric.cecchi@gmail.com">
               eric.cecchi@gmail.com
             </Anchor>
