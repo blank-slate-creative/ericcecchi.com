@@ -1,18 +1,20 @@
+import type { MetaFunction } from 'react-router';
 import { Page } from '~/components/page';
 import { PageTitle } from '~/components/page-title';
 import { FormattedDate } from '~/components/formatted-date';
 import { Card } from '~/components/card';
 import { Anchor } from '~/components/anchor';
-import { useLoaderData } from '@remix-run/react';
+import { useLoaderData } from 'react-router';
 import { getPostExcerpts } from '~/lib/posts.server';
+import { pageMeta } from '~/lib/seo';
 
-export const meta = [
-  {
-    title: 'Blog',
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: 'Blog | Eric Cecchi',
     description:
-      "I don't write often, but when I do, it's thoroughly mediocre.",
-  },
-];
+      'Posts by Eric Cecchi on web development, React, and engineering work.',
+    path: '/blog',
+  });
 
 export default function Blog() {
   const { posts } = useLoaderData<typeof loader>();
@@ -20,6 +22,10 @@ export default function Blog() {
     <Page>
       <div className="space-y-6">
         <PageTitle>Blog</PageTitle>
+
+        <p className="sm:text-lg">
+          Notes on engineering, security, and leading teams.
+        </p>
 
         {posts &&
           posts.map((post) => {

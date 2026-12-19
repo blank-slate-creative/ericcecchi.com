@@ -1,17 +1,19 @@
+import type { MetaFunction } from 'react-router';
 import { Anchor } from '~/components/anchor';
 import { Page } from '~/components/page';
 import { getTimelineComponent } from '~/components/timeline';
 import { PageTitle } from '~/components/page-title';
-import { useLoaderData } from '@remix-run/react';
-import { prisma } from '~/lib/db';
+import { useLoaderData } from 'react-router';
+import { getTimeline } from '~/lib/timeline.server';
+import { pageMeta } from '~/lib/seo';
 
-export const meta = [
-  {
-    title: 'My Work',
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: 'Work history | Eric Cecchi',
     description:
-      'A wayward path from humble beginnings to engineering management at Sprout Social, to platform architecture and leading security engineering at Arcadia.',
-  },
-];
+      'Eric Cecchi’s career timeline: web development, engineering management at Sprout Social, platform architecture, and security engineering leadership.',
+    path: '/work',
+  });
 
 export default function Work() {
   const { timeline } = useLoaderData<typeof loader>();
@@ -22,8 +24,9 @@ export default function Work() {
         <PageTitle>A (sort of) brief history of me</PageTitle>
 
         <p className="sm:text-lg">
-          A wayward path from humble beginnings to engineering management at
-          Chicago’s beloved{' '}
+          I lead security engineering at Perch Energy. I started out building
+          apps and websites, moved into engineering management at Chicago’s
+          beloved{' '}
           <Anchor
             href="https://investors.sproutsocial.com/news/news-details/2019/Sprout-Social-Announces-Launch-of-Initial-Public-Offering/default.aspx"
             rel="noopener"
@@ -31,15 +34,9 @@ export default function Work() {
           >
             unicorn
           </Anchor>{' '}
-          startup, Sprout Social, to building{' '}
-          <Anchor
-            href="https://www.arcadia.com/press/2gw-community-solar"
-            rel="noopener"
-            target="_blank"
-          >
-            an industry-leading community solar platform
-          </Anchor>{' '}
-          and leading security engineering at Arcadia.
+          startup, Sprout Social, and then into platform architecture as a Staff
+          and Senior Staff Engineer before turning to security. The timeline
+          below starts with the most recent.
         </p>
 
         {timeline.map((entry) => {
@@ -51,8 +48,6 @@ export default function Work() {
 }
 
 export async function loader() {
-  const timeline = await prisma.event.findMany({
-    orderBy: { date: 'desc' },
-  });
+  const timeline = await getTimeline();
   return { timeline };
 }
