@@ -1,0 +1,34 @@
+import { getPostExcerpts } from '~/lib/posts.server';
+import { ORIGIN } from '~/lib/seo';
+
+const STATIC_PATHS = ['/', '/work', '/security', '/blog'];
+
+// Pre-rendered at build time to build/client/sitemap.xml. Posts are in the
+// bundle, so a failure here fails the build instead of dropping posts.
+async function getPostPaths() {
+  const posts = await getPostExcerpts();
+  return posts.map((post) => `/blog/${post.slug}`);
+}
+
+function escapeXml(value: string) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+export async function loader() {
+  const paths = [...STATIC_PATHS, ...(await getPostPaths())];
+  const urls = paths
+    .map((path) => `  <url><loc>${escapeXml(ORIGIN + path)}</loc></url>`)
+    .join('\n');
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
+}
