@@ -23,6 +23,10 @@ export default function Blog() {
       <div className="space-y-6">
         <PageTitle>Blog</PageTitle>
 
+        <p className="sm:text-lg">
+          Notes on engineering, security, and leading teams.
+        </p>
+
         {posts &&
           posts.map((post) => {
             return (
