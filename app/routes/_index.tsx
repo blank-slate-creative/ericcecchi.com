@@ -43,7 +43,13 @@ export default function Home() {
             <Anchor href="https://blankslate.biz">Blank Slate Creative</Anchor>,
             a one-founder security documentation practice that writes security
             policies, SOC 2 readiness documentation, and vendor security
-            questionnaire answers for startups.
+            questionnaire answers for startups. Blank Slate Creative has a
+            plain-English guide for small companies that have been sent a SIG
+            Lite or CAIQ-Lite security questionnaire:{' '}
+            <Anchor href="https://blankslate.biz/guides/sig-lite-caiq-lite-questionnaires">
+              what each one asks, and how long a good set of answers takes
+            </Anchor>
+            .
           </p>
 
           <p>
