@@ -60,7 +60,13 @@ To move forward, we consolidated feature availability into a separate, shared co
 
 The idea of using a configuration layer wasn’t entirely new—we’d done something similar for handling features within individual messages. Initially, feature toggles were baked directly into the message components, but later they were abstracted into a configuration. This allowed the same message data to be rendered differently depending on app context, message type, or user permissions.
 
-<Mermaid chart={`graph LR     Base[Base Config] --> M{Merge}     Plan[Plan Features] --> M     User[User Permissions] --> M     M --> Final[Final Configuration]     Final --> Message[Message Component] `} />
+<Mermaid chart={`graph LR;
+  Base[Base Config] --> M{Merge};
+  Plan[Plan Features] --> M;
+  User[User Permissions] --> M;
+  M --> Final[Final Configuration];
+  Final --> Message[Message Component];
+`} />
 
 Applying the same concept to the message list components was relatively straightforward. We began by listing all the features supported across message lists. We set each feature’s default to “false” to give us a blank slate, and then we created a matrix of feature availability by message list type. This matrix would serve as the defaults, which could be further overridden by special configurations (e.g., for Saved Views) or by user permissions and plan capabilities. In pseudo-code, it looked like this:
 
