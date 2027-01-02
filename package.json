@@ -56,7 +56,7 @@
     "@eslint/js": "^9.12.0",
     "@mdx-js/rollup": "^3.1.0",
     "@react-router/dev": "7.18.4",
-    "@react-router/fs-routes": "7.18.4",
+    "@react-router/fs-routes": "8.5.5",
     "@types/node": "^26.6.5",
     "@types/react": "^18.3.11",
     "autoprefixer": "^10.4.20",
